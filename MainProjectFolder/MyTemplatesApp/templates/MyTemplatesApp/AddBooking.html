@@ -1,0 +1,220 @@
+{% extends 'MyTemplatesApp/base.html' %}
+
+{% load static %}
+
+<!-- Plan Your Adventure -->
+<!-- Why Choose Twende Israel -->
+<!-- What Our Pilgrims Are Saying -->
+<!-- Testimonials -->
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Safari - Twenzetu Israel</title>
+
+<!-- Bootstrap & Icons -->
+<link href="{% static 'MyTemplatesApp/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+<link href="{% static 'MyTemplatesApp/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+<link href="{% static 'MyTemplatesApp/assets/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+
+<!-- jQuery UI -->
+<link rel="stylesheet" href="{% static 'MyTemplatesApp/assets/jqueryui/jquery-ui.css' %}">
+<link rel="stylesheet" href="{% static 'MyTemplatesApp/assets/jqueryui/jquery-ui.theme.css' %}">
+
+<style>
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #015d68, #02828f);
+  color: #fff;
+  /*display: flex;*/
+  /*justify-content: center;
+  align-items: center;*/
+  /*overflow-x: hidden;*/
+}
+
+/* Initial Loader */
+#pageLoader, #submitLoader {
+  position: fixed;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  background: #015d68;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+.loader-spinner {
+  border: 6px solid rgba(255,255,255,0.2);
+  border-top: 6px solid white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+.loader-text {
+  font-size: 2.5rem;
+  font-weight: bold;
+  animation: pulsate 1.5s infinite;
+}
+.loader-sub {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  opacity: 0.8;
+  animation: pulsate 1.5s infinite alternate;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes pulsate {
+  0% { transform: scale(1); opacity:0.7; }
+  50% { transform: scale(1.1); opacity:1; }
+  100% { transform: scale(1); opacity:0.7; }
+}
+
+/* Booking Form Container */
+.booking-container {
+  display: none;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  
+}
+.booking-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  max-width: 600px;
+  width: 100%;
+  color: white;
+  animation: fadeInUp 1s ease;
+  z-index: 2;
+}
+.booking-card h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 2rem;
+}
+.form-control, .form-select, textarea {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+.form-control::placeholder { color: rgba(255,255,255,0.8); }
+.form-control:focus, .form-select:focus, textarea:focus {
+  background: rgba(255,255,255,0.25); color: white; box-shadow: none;
+}
+.btn-custom {
+  background: #03b8c8;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  width: 100%;
+  transition: 0.3s;
+}
+.btn-custom:hover { background: #0294a0; }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+
+/* Background Image */
+.form-background {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: url('{% static "MyTemplatesApp/assets/img/686.jpg" %}') no-repeat center center;
+  background-size: cover;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+@media (max-width:768px){
+  .booking-card { padding: 1.5rem; }
+}
+</style>
+</head>
+<body class="body-background_all">
+
+<!-- Initial Loader -->
+<!-- <div id="pageLoader">
+  <div class="loader-spinner"></div>
+  <div class="loader-text">Twenzetu Israel</div>
+  <div class="loader-sub">Weka Booking</div>
+</div> -->
+
+<!-- Booking Form -->
+<div class="booking-container">
+  <div class="form-background"></div>
+  <div class="booking-card">
+    <h3><i class="bi bi-calendar-check"></i> Safari Booking</h3>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-warning text-center">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" id="bookingForm">
+      {% csrf_token %}
+      <div class="mb-3"><label>First Name</label><input type="text" name="first_name" class="form-control" placeholder="Enter your first name" required></div>
+      <div class="mb-3"><label>Last Name</label><input type="text" name="last_name" class="form-control" placeholder="Enter your last name" required></div>
+      <div class="mb-3"><label>Email</label><input type="email" name="email" class="form-control" placeholder="Enter your email" required></div>
+      <div class="mb-3"><label>Phone Number</label><input type="text" name="phone" class="form-control" placeholder="Enter your phone number" required></div>
+      <div class="mb-3"><label>Number of Travelers</label><input type="number" name="travelers" class="form-control" placeholder="Number of travelers" min="1" required></div>
+      <div class="mb-3"><label>Start Date</label><input type="text" id="startDate" name="start_date" class="form-control" placeholder="Select start date" required></div>
+      <div class="mb-3"><label>End Date</label><input type="text" id="endDate" name="end_date" class="form-control" placeholder="Select end date" required></div>
+      <div class="mb-3"><label>Destination / City</label><input type="text" name="destination" class="form-control" placeholder="Enter destination or city" required></div>
+      <div class="mb-3"><label>Special Requests</label><textarea name="requests" class="form-control" placeholder="Any special requests?" rows="3"></textarea></div>
+
+      <button type="submit" class="btn btn-custom">Book Now</button>
+    </form>
+  </div>
+</div>
+
+<!-- Submit Loader -->
+<div id="submitLoader" style="display:none;">
+  <div class="loader-spinner"></div>
+  <div class="loader-text">Creating Booking</div>
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'MyTemplatesApp/assets/jqueryui/external/jquery/jquery.js' %}"></script>
+<script src="{% static 'MyTemplatesApp/assets/jqueryui/jquery-ui.js' %}"></script>
+
+
+<script>
+window.addEventListener("load", function(){
+  setTimeout(function(){
+    document.getElementById("pageLoader").style.display = "none";
+    document.querySelector(".booking-container").style.display = "flex";
+  }, 1800);
+});
+
+// jQuery UI Datepicker
+$(function(){
+  $("#startDate").datepicker({ dateFormat: 'yy-mm-dd', minDate: 0 });
+  $("#endDate").datepicker({ dateFormat: 'yy-mm-dd', minDate: 0 });
+});
+
+// Show submit loader on form submit
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  document.querySelector(".booking-container").style.display = "none";
+  document.getElementById("submitLoader").style.display = "flex";
+});
+</script>
+</body>
+</html>
+
+{% endblock %}

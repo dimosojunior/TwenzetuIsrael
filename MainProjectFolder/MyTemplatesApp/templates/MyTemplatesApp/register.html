@@ -1,0 +1,733 @@
+
+{% extends 'MyTemplatesApp/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - KnightOne Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+ 
+  <!-- =======================================================
+  * Template Name: KnightOne
+  * Template URL: https://bootstrapmade.com/knight-simple-one-page-bootstrap-template/
+  * Updated: Oct 16 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+
+
+
+
+
+
+    <style type="text/css">
+        
+ 
+
+
+
+
+
+
+    </style>
+
+
+
+
+
+
+
+
+</head>
+
+<body class="index-page">
+
+ 
+
+
+
+
+  <main class="main" >
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="{% static 'MyTemplatesApp/assets/img/hero-bg.jpg' %}" alt="" data-aos="fade-in">
+
+      <div class="container d-flex flex-column align-items-center text-center">
+        <h2 data-aos="fade-up" data-aos-delay="100">Welcome to Our Website</h2>
+        <p data-aos="fade-up" data-aos-delay="200">Empowering Lives, One step at a Time</p>
+        <div data-aos="fade-up" data-aos-delay="300">
+          <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+
+
+
+
+
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>At [Company Name], we believe that everyone deserves a helping hand during difficult times. Founded in [Year], our organization has been at the forefront of delivering support to individuals and communities across [Location/Region]. Our mission is to provide assistance in various forms—whether it’s emotional support, financial aid, educational resources, or practical solutions tailored to each unique situation.
+        </p>
+<!-- <p>
+Our vision is to create a world where no one feels alone in their struggles, and every person has access to the resources they need to thrive. Through transparency, dedication, and compassion, we work tirelessly to bridge the gap between those in need and the assistance they deserve</p> -->
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+           <!--  <p>
+             Our vision is to create a world where no one feels alone in their struggles, and every person has access to the resources they need to thrive. Through transparency, dedication, and compassion, we work tirelessly to bridge the gap between those in need and the assistance they deserve
+            </p> -->
+            <ul>
+              <li><i class="bi bi-check2-circle"></i> <span>Career guidance and mentorship</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Mental health support (counseling therapy resources)</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Fundraising for those in need</span></li>
+
+               <li><i class="bi bi-check2-circle"></i> <span>Connecting donors with charity organizations</span></li>
+
+                <li><i class="bi bi-check2-circle"></i> <span>Volunteering opportunities</span></li>
+
+
+            </ul>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <p> Our vision is to create a world where no one feels alone in their struggles, and every person has access to the resources they need to thrive. Through transparency, dedication, and compassion, we work tirelessly to bridge the gap between those in need and the assistance they deserve</p>
+            <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Services Section -->
+    
+
+
+
+
+
+
+    <!-- Featured Services Section -->
+    <section id="services" class="featured-services section">
+
+       <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Our Services</h2>
+        <p>At [Company Name], we offer a range of services designed to meet the unique needs of individuals and communities.</p>
+
+        <p>Our support is holistic, addressing various aspects of life challenges.</p>
+
+      </div><!-- End Section Title -->
+
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+          
+            <div class="service-item2">
+              <div class="icon"><i class="bi bi-camera-reels"></i></div>
+              <h4><a href="#" class="stretched-link">Personal Assistance Programs</a></h4>
+              <p>Tailored support for individuals facing personal, financial, or emotional challenges</p>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item2">
+              <div class="icon"><i class="bi bi-camera-reels"></i></div>
+              <h4><a href="#" class="stretched-link">Community Outreach</a></h4>
+              <p>Organizing and participating in community events to raise awareness and provide direct support</p>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-item2">
+              <div class="icon"><i class="bi bi-camera-reels"></i></div>
+              <h4><a href="#" class="stretched-link">Counseling & Guidance</a></h4>
+              <p>Professional counseling services to help individuals navigate life’s difficulties</p>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-item2">
+              <div class="icon"><i class="bi bi-camera-reels"></i></div>
+              <h4><a href="" class="stretched-link">Educational Workshops</a></h4>
+              <p>Providing training sessions and workshops to empower individuals with the knowledge and skills needed for personal growth</p>
+            </div>
+          </div><!-- End Service Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Featured Services Section -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- service2 Start -->
+            <div class="service2">
+                <div class="container">
+                    
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="service2-item">
+                                <div class="service2-img">
+                                    <img src="{% static 'MyTemplatesApp/assets/img/service-1.jpg' %}" alt="Image">
+                                    <div class="service2-overlay">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="service2-text">
+                                    <h3>Building Construction</h3>
+                                    <a class="btn" href="img/service-1.jpg' %}" data-lightbox="service2">+</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="service2-item">
+                                <div class="service2-img">
+                                    <img src="{% static 'MyTemplatesApp/assets/img/service-2.jpg' %}" alt="Image">
+                                    <div class="service2-overlay">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="service2-text">
+                                    <h3>House Renovation</h3>
+                                    <a class="btn" href="img/service-2.jpg' %}" data-lightbox="service2">+</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="service2-item">
+                                <div class="service2-img">
+                                    <img src="{% static 'MyTemplatesApp/assets/img/service-3.jpg' %}" alt="Image">
+                                    <div class="service2-overlay">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="service2-text">
+                                    <h3>Architecture Design</h3>
+                                    <a class="btn" href="img/service-3.jpg' %}" data-lightbox="service2">+</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                            <div class="service2-item">
+                                <div class="service2-img">
+                                    <img src="{% static 'MyTemplatesApp/assets/img/service-4.jpg' %}" alt="Image">
+                                    <div class="service2-overlay">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="service2-text">
+                                    <h3>Interior Design</h3>
+                                    <a class="btn" href="img/service-4.jpg' %}" data-lightbox="service2">+</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                            <div class="service2-item">
+                                <div class="service2-img">
+                                    <img src="{% static 'MyTemplatesApp/assets/img/service-5.jpg' %}" alt="Image">
+                                    <div class="service2-overlay">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="service2-text">
+                                    <h3>Fixing & Support</h3>
+                                    <a class="btn" href="img/service-5.jpg' %}" data-lightbox="service2">+</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
+                            <div class="service2-item">
+                                <div class="service2-img">
+                                    <img src="{% static 'MyTemplatesApp/assets/img/service-6.jpg' %}" alt="Image">
+                                    <div class="service2-overlay">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="service2-text">
+                                    <h3>Painting</h3>
+                                    <a class="btn" href="img/service-6.jpg' %}" data-lightbox="service2">+</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- service2 End -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- Mwanzo wa kudisplay blog contents -->
+
+
+
+
+
+    <!-- Blog Posts Section -->
+    <section id="projects" class="blog-posts section">
+
+       <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Projects</h2>
+        <p>Over the years, [Company Name] has successfully completed numerous projects that have made a lasting impact on individuals and communities. Here’s a glimpse of the work we’ve done</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-1.jpg' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Empowering Youth in [Location]</p>
+
+              <h2 class="title">
+                <a href="#">Provided educational resources and mentorship programs for underprivileged youth</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <!-- <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-author.jpg' %}" alt="" class="img-fluid post-author-img flex-shrink-0"> -->
+                <div class="post-meta">
+                  <!-- <p class="post-author">Maria Doe</p> -->
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jan 1, 2025</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-2.jpg' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Sports</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Launched a community-wide initiative to raise awareness and provide support for sports</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+               <!--  <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-author-2.jpg' %}" alt="" class="img-fluid post-author-img flex-shrink-0"> -->
+                <div class="post-meta">
+                  <!-- <p class="post-author">Allisa Mayer</p> -->
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jun 5, 2025</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-3.jpg' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Disaster Relief in [Location]</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Delivered immediate aid and long-term support to communities affected by natural disasters</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+             <!--    <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-author-3.jpg' %}" alt="" class="img-fluid post-author-img flex-shrink-0"> -->
+                <div class="post-meta">
+                 <!--  <p class="post-author">Mark Dower</p> -->
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jun 22, 2025</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-4.jpg' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Mental Health Awareness Campaign</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Launched a community-wide initiative to raise awareness and provide support for mental health</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+              <!--   <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-author-4.jpg' %}" alt="" class="img-fluid post-author-img flex-shrink-0"> -->
+                <div class="post-meta">
+                  <!-- <p class="post-author">Lisa Neymar</p> -->
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jun 30, 2025</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-5.jpg' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Politics</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Launched a community-wide initiative to raise awareness and provide support for politics issues</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+               <!--  <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-author-5.jpg' %}" alt="" class="img-fluid post-author-img flex-shrink-0"> -->
+                <div class="post-meta">
+                 <!--  <p class="post-author">Denis Peterson</p> -->
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jan 30, 2025</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-6.jpg' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Entertainment</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Launched a community-wide initiative to raise awareness and provide support for Entertainment</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+               <!--  <img src="{% static 'MyTemplatesApp/assets/img/blog/blog-author-6.jpg' %}" alt="" class="img-fluid post-author-img flex-shrink-0"> -->
+                <div class="post-meta">
+                  <!-- <p class="post-author">Mika Lendon</p> -->
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Feb 14, 2025</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+        </div>
+      </div>
+
+    </section><!-- /Blog Posts Section -->
+
+
+
+
+
+<!-- Mwisho wa kudisplay blog contents -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Blog Pagination Section -->
+    <section id="blog-pagination" class="blog-pagination section">
+
+      <div class="container">
+        <div class="d-flex justify-content-center">
+          <ul>
+            <li><a href="#"><i class="bi bi-chevron-left"></i></a></li>
+            <li><a href="#">1</a></li>
+            <li><a href="#" class="active">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><a href="#">4</a></li>
+            <li>...</li>
+            <li><a href="#">10</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- /Blog Pagination Section -->
+
+
+
+
+
+
+
+
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section dark-background">
+
+      <img src="{% static 'MyTemplatesApp/assets/img/cta-bg.jpg' %}" alt="">
+
+      <div class="container">
+
+        <div class="row" data-aos="zoom-in" data-aos-delay="100">
+          <div class="col-xl-9 text-center text-xl-start">
+            <h3>Call To Action</h3>
+            <p>Get Help Now or Join Our Mission</p>
+          </div>
+          <div class="col-xl-3 cta-btn-container text-center">
+            <a class="cta-btn align-middle" href="#">Call To Action</a>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+
+
+
+
+    <!-- Features Section -->
+    <section id="joinus" class="features section">
+
+
+       <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Volunteer/Join Us</h2>
+        <p>Do you have a passion for helping others? Join our team of dedicated volunteers and make a difference in your community. Whether you can spare a few hours or want to get involved long-term, we have opportunities that match your skills and interests.</p>
+
+       
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="features-image col-lg-6 order-lg-2" data-aos="fade-up" data-aos-delay="100"><img src="{% static 'MyTemplatesApp/assets/img/features-bg.jpg' %}" alt=""></div>
+
+          <div class="col-lg-6 order-lg-1">
+
+            <div class="features-item d-flex ps-0 ps-lg-3 pt-4 pt-lg-0" data-aos="fade-up" data-aos-delay="200">
+              <i class="bi bi-archive flex-shrink-0"></i>
+              <div>
+                <h4>Volunteer Opportunities</h4>
+                <p>Volunteer in our mission by contributing to our programs</p>
+              </div>
+            </div><!-- End Features Item-->
+
+            <div class="features-item d-flex mt-5 ps-0 ps-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <i class="bi bi-basket flex-shrink-0"></i>
+              <div>
+                <h4>Donate</h4>
+                <p>Support our mission by contributing to our programs</p>
+              </div>
+            </div><!-- End Features Item-->
+
+            <div class="features-item d-flex mt-5 ps-0 ps-lg-3" data-aos="fade-up" data-aos-delay="400">
+              <i class="bi bi-broadcast flex-shrink-0"></i>
+              <div>
+                <h4>Participate</h4>
+                <p>Participate our mission by contributing to our programs</p>
+              </div>
+            </div><!-- End Features Item-->
+
+            <div class="features-item d-flex mt-5 ps-0 ps-lg-3" data-aos="fade-up" data-aos-delay="500">
+              <i class="bi bi-camera-reels flex-shrink-0"></i>
+              <div>
+                <h4>Join</h4>
+                <p>Join in our mission by contributing to our programs</p>
+              </div>
+            </div><!-- End Features Item-->
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Features Section -->
+
+
+
+
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>We’re here to help. Whether you need assistance, have questions about our services, or want to get involved, don’t hesitate to reach out to us</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4">
+            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+              <i class="bi bi-geo-alt flex-shrink-0"></i>
+              <div>
+                <h3>Address</h3>
+                <p>Tanzania, Temeke, Mtoni Mtongani</p>
+              </div>
+            </div><!-- End Info Item -->
+
+            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+              <i class="bi bi-telephone flex-shrink-0"></i>
+              <div>
+                <h3>Call Us</h3>
+                <p>+255 628 431 507</p>
+              </div>
+            </div><!-- End Info Item -->
+
+            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+              <i class="bi bi-envelope flex-shrink-0"></i>
+              <div>
+                <h3>Email Us</h3>
+                <p>info@ourcompany.com</p>
+              </div>
+            </div><!-- End Info Item -->
+
+          </div>
+
+          <div class="col-lg-8">
+            <form action="#" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                </div>
+
+                <div class="col-md-6 ">
+                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form>
+          </div><!-- End Contact Form -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+{% endblock %}

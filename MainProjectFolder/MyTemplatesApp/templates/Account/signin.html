@@ -1,0 +1,328 @@
+{% extends 'MyTemplatesApp/base.html' %}
+
+{% load static %}
+
+<!-- Plan Your Adventure -->
+<!-- Why Choose Twende Israel -->
+<!-- What Our Pilgrims Are Saying -->
+<!-- Testimonials -->
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Twenzetu Israel</title>
+
+  
+
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Loader */
+    #pageLoader {
+      position: fixed;
+      z-index: 9999;
+      background: hsl(240, 2%, 13%);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+    .loader-spinner {
+      border: 6px solid rgba(255,255,255,0.2);
+      border-top: 6px solid white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+    .loader-text {
+      animation: textGlow 2s ease-in-out infinite alternate;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .loader-sub {
+      margin-top: 10px;
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    /* Layout */
+    .split-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+
+    }
+    .split-left {
+      background: url("{% static 'MyTemplatesApp/assets/img/686.jpg' %}") no-repeat center center;
+      background-size: cover;
+      position: relative;
+      height: 250px;
+    }
+    .split-left-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      /*background: rgba(1, 93, 104, 0.8);*/
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /*color: white;*/
+     /* padding: 20px;*/
+
+      background: rgba(0,0,0,0.5);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+    }
+    .split-left-overlay h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+    }
+    .split-left-overlay p {
+      font-size: 0.95rem;
+      max-width: 400px;
+      color: white;
+    }
+
+    /* Right */
+    .split-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom right, hsl(240, 2%, 13%), #02828f);
+      padding: 20px;
+    }
+    .login-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeInUp 0.8s ease;
+      color: white;
+    }
+    .login-card h3 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    /* Input group styles */
+    .input-group-text {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      border-radius: 30px 0 0 30px;
+    }
+    .form-control {
+      border-radius: 0 30px 30px 0;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding-right: 40px; /* space for eye icon */
+    }
+    .form-control::placeholder {
+      color: rgba(255,255,255,0.8);
+    }
+    .form-control:focus {
+      background: rgba(255,255,255,0.25);
+      color: white;
+      box-shadow: none;
+    }
+
+    /* Password container for eye icon */
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-wrapper .form-control {
+      flex: 1;
+      border-radius: 0 30px 30px 0;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #000;
+      font-size: 1.1rem;
+    }
+
+    /* Button */
+    .btn-custom {
+      background: #03b8c8;
+      color: white;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn-custom:hover {
+      background: #0294a0;
+    }
+    .btn-loading {
+      position: relative;
+    }
+    .btn-loading::after {
+      content: "";
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.5);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .signup-link a {
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    /* Animations */
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes textGlow {
+      from { text-shadow: 0 0 10px white, 0 0 20px #00e1ff; }
+      to { text-shadow: 0 0 20px white, 0 0 40px #03b8c8; }
+    }
+
+    /* Desktop layout */
+    @media (min-width: 768px) {
+      .split-container {
+        flex-direction: row;
+      }
+      .split-left {
+        flex: 1;
+        height: auto;
+      }
+      .split-right {
+        flex: 1;
+      }
+    }
+
+
+
+body {
+  background-color: red;
+}
+
+
+  </style>
+</head>
+
+<body class="body-background_all">
+
+  <!-- Loader -->
+  <!-- <div id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Twenzetu Israel</div>
+    <div class="loader-sub">Tunakuletea safari ya maisha kuelekea Nchi Takatifu</div>
+  </div> -->
+
+  <!-- Main -->
+  <div class="split-container" style="display:nonee;">
+    <div class="split-left">
+      <div class="split-left-overlay">
+        <h1>Welcome to Twenzetu Israel</h1>
+        <p>Discover the history, culture, and breathtaking landscapes of Israel. Book your journey today and start an unforgettable adventure!</p>
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="login-card">
+        <h3><i class="bi bi-person-circle"></i> Sign In</h3>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-warning text-center">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" id="loginForm">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="password-wrapper">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" name="password" id="passwordField" class="form-control" placeholder="Enter your password" required>
+              <i class="bi bi-eye toggle-password" id="togglePassword"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-custom w-100" id="loginBtn">Sign In</button>
+        </form>
+
+        <div class="signup-link">
+          Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>
+    // Loader delay
+    window.addEventListener("load", function(){
+      setTimeout(function(){
+        document.getElementById("pageLoader").style.display = "none";
+        document.querySelector(".split-container").style.display = "flex";
+      }, 1800);
+    });
+
+    // Button loader
+    document.getElementById("loginForm").addEventListener("submit", function(){
+      let btn = document.getElementById("loginBtn");
+      btn.classList.add("btn-loading");
+      btn.disabled = true;
+    });
+
+    // Toggle password visibility
+    document.getElementById("togglePassword").addEventListener("click", function(){
+      let passwordField = document.getElementById("passwordField");
+      let type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+      passwordField.setAttribute("type", type);
+      this.classList.toggle("bi-eye");
+      this.classList.toggle("bi-eye-slash");
+    });
+  </script>
+</body>
+</html>
+
+{% endblock %}

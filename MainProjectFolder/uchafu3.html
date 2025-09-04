@@ -1,0 +1,114 @@
+je na hapo kwenye handlelogin nataka akifanikiwa aende kwenye screen hii: app/(main)/index.jsx ambayo kwenye stack hiyo screen nimeiname kama home.
+
+my function codes are;
+const handleLogin = async () => {
+     //setLoading(true);
+
+        // // Start fade animation
+        // Animated.timing(fadeAnim, {
+        //     toValue: 0.3,
+        //     duration: 200,
+        //     useNativeDriver: true
+        // }).start();
+
+        // // Simulating API Call (3s)
+        // setTimeout(() => {
+        //     setLoading(false);
+        //     Animated.timing(fadeAnim, {
+        //         toValue: 1,
+        //         duration: 200,
+        //         useNativeDriver: true
+        //     }).start();
+        // }, 3000);
+    
+
+    if (!username && !password) {
+      //setError('Please fill in all fields correctly');
+      showAlertFunction("Please fill in all the information accurately");
+       setLoading(false);
+      return;
+    }
+
+    if (!username) {
+     // setError('Please enter your registration username correctly');
+      showAlertFunction("Please fill in your username accurately");
+      setLoading(false);
+      return;
+    }
+
+      // Validate email format
+  
+  // if (!emailRegex.test(email)) {
+  //   showAlertFunction("Please enter a valid email address");
+  //   return;
+  // }
+
+    if (!password) {
+      //setError('Please enter your registration password correctly');
+      showAlertFunction("Please fill in your password accurately");
+      setLoading(false);
+      return;
+    }
+    setPending(true);
+     setLoading(true);
+
+    try {
+      const response = await axios.post(EndPoint + '/Account/login_user/', {
+        username: username,
+        password: password,
+      });
+
+      const token = response.data.token;
+      await AsyncStorage.setItem('userToken', token);
+      //navigation.emit('updateUserToken', token);
+
+      // Now, make another request to get user data
+      const userResponse = await axios.get(EndPoint + '/Account/user_data/', {
+        headers: {
+          Authorization: `Token ${token}`,
+        },
+      });
+
+      const userData = userResponse.data;
+      // Save user data to AsyncStorage
+      await AsyncStorage.setItem('userData', JSON.stringify(userData));
+
+      // Emit the 'updateUserToken' event
+      // hii inasaidia kupata a login user token automatically without
+      // page refreshing
+      EventRegister.emit('updateUserToken', token);
+
+        // Confirm AsyncStorage writes are complete before navigating
+    await Promise.all([
+      AsyncStorage.getItem('userToken'),
+      AsyncStorage.getItem('userData'),
+    ]);
+   
+
+   console.log("Token Saved:", token);
+console.log("UserData Saved:", userData);
+
+
+
+      // Pass the userData to Home Stack
+      // navigation.replace('MainScreen', { userData });
+      // navigation.reset({
+      //   index: 0,
+      //   routes: [{ name: 'Home Stack' }],
+      // });
+
+       // router.push('/');
+       router.replace("/");
+
+    } catch (error) {
+      //setError('Invalid credentials');
+      // showAlertFunction("Invalid credentials");
+      
+      handleErrorMessage(error);
+      setPending(false);
+      console.log("Error", error);
+       setLoading(false);
+    }
+  };
+
+

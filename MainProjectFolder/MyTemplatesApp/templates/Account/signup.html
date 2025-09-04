@@ -1,0 +1,226 @@
+{% extends 'MyTemplatesApp/base.html' %}
+
+{% load static %}
+
+<!-- Plan Your Adventure -->
+<!-- Why Choose Twende Israel -->
+<!-- What Our Pilgrims Are Saying -->
+<!-- Testimonials -->
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Twenzetu Israel</title>
+
+ 
+
+  <style>
+    body, html { height: 100%; 
+     /* margin: 0;
+     font-family: 'Segoe UI',
+      sans-serif; */
+    }
+
+    /* Loader */
+    #pageLoader { position: fixed; z-index: 9999; background: #015d68; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column; color: white; text-align: center; }
+    .loader-spinner { border: 6px solid rgba(255,255,255,0.2); border-top: 6px solid white; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+    .loader-text { animation: textGlow 2s ease-in-out infinite alternate; font-size: 2rem; font-weight: bold; }
+    .loader-sub { margin-top: 10px; font-size: 1rem; opacity: 0.85; }
+
+    /* Layout */
+    .split-container { display: flex; flex-direction: column; min-height: 100vh; }
+    .split-left { background: url("{% static 'MyTemplatesApp/assets/img/686.jpg' %}") no-repeat center center; background-size: cover; position: relative; height: 250px; }
+    .split-left-overlay { position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(1,93,104,0.8); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 20px; }
+    .split-left-overlay h1 { font-size: 1.8rem; font-weight: bold; }
+    .split-left-overlay p { font-size: 0.95rem; max-width: 400px; }
+
+    .split-right { flex: 1; display: flex; align-items: center; justify-content: center; background: linear-gradient(to bottom right, #015d68, #02828f); padding: 20px; }
+    .login-card { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); width: 100%; max-width: 400px; animation: fadeInUp 0.8s ease; color: white; }
+    .login-card h3 { text-align: center; font-weight: 700; margin-bottom: 1.5rem; color: #fff; }
+
+    .input-group-text { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 30px 0 0 30px; }
+    .form-control { border-radius: 0 30px 30px 0; background: rgba(255,255,255,0.2); border: none; color: white; padding-right: 40px; }
+    .form-control::placeholder { color: rgba(255,255,255,0.8); }
+    .form-control:focus { background: rgba(255,255,255,0.25); color: white; box-shadow: none; }
+
+   .password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrapper .form-control.password-input {
+  width: 100%;
+  padding-right: 40px; /* space for eye icon */
+}
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff; /* weka nyeupe ili ionekane kwenye dark background */
+  font-size: 1.1rem;
+}
+    .btn-custom { background: #03b8c8; color: white; border-radius: 30px; font-weight: bold; transition: 0.3s; }
+    .btn-custom:hover { background: #0294a0; }
+    .btn-loading { position: relative; }
+    .btn-loading::after { content:""; position: absolute; right:15px; top:50%; transform: translateY(-50%); width:20px; height:20px; border:3px solid rgba(255,255,255,0.5); border-top:3px solid white; border-radius:50%; animation: spin 0.8s linear infinite; }
+
+    .signup-link { text-align: center; margin-top: 1rem; }
+    .signup-link a { color: #fff; font-weight: bold; text-decoration: none; }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes fadeInUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes textGlow { from { text-shadow: 0 0 10px white,0 0 20px #00e1ff; } to { text-shadow:0 0 20px white,0 0 40px #03b8c8; } }
+
+    @media (min-width:768px) { .split-container { flex-direction: row; } .split-left { flex:1; height:auto; } .split-right { flex:1; } }
+  </style>
+</head>
+<body class="body-background_all">
+
+  <!-- Loader -->
+ <!--  <div id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Twenzetu Israel</div>
+    <div class="loader-sub">Tunakuletea safari ya maisha kuelekea Nchi Takatifu</div>
+  </div> -->
+
+  <!-- Main -->
+  <div class="split-container" style="display:nonee;">
+    <div class="split-left">
+      <div class="split-left-overlay">
+        <h1>Welcome to Twenzetu Israel</h1>
+        <p>Discover the history, culture, and breathtaking landscapes of Israel. Book your journey today and start an unforgettable adventure!</p>
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="login-card">
+        <h3><i class="bi bi-person-circle"></i> Sign Up</h3>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-warning text-center">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" id="signupForm">
+          {% csrf_token %}
+
+            <div class="mb-3">
+            <label class="form-label">First name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="first_name" class="form-control" placeholder="Enter your first name" required>
+            </div>
+          </div>
+
+            <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="last_name" class="form-control" placeholder="Enter your last name" required>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+              <input type="text" name="phone" class="form-control" placeholder="Enter your phone number" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+              <input type="text" name="location" class="form-control" placeholder="Enter your location" required>
+            </div>
+          </div>
+
+       <div class="mb-3">
+  <label class="form-label">Password</label>
+  <div class="password-wrapper">
+    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+    <input type="password" name="password" id="passwordField1" class="form-control password-input" placeholder="Enter your password" required>
+    <i class="bi bi-eye toggle-password" id="togglePassword1"></i>
+  </div>
+</div>
+
+<div class="mb-3">
+  <label class="form-label">Confirm Password</label>
+  <div class="password-wrapper">
+    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+    <input type="password" name="password2" id="passwordField2" class="form-control password-input" placeholder="Confirm your password" required>
+    <i class="bi bi-eye toggle-password" id="togglePassword2"></i>
+  </div>
+</div>
+
+          <button type="submit" class="btn btn-custom w-100" id="signupBtn">Sign Up</button>
+        </form>
+
+        <div class="signup-link">
+          Already have an account? <a href="{% url 'signin' %}">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <script>
+    // Loader delay
+    window.addEventListener("load", function(){
+      setTimeout(function(){
+        document.getElementById("pageLoader").style.display = "none";
+        document.querySelector(".split-container").style.display = "flex";
+      }, 1800);
+    });
+
+    // Button loader
+    document.getElementById("signupForm").addEventListener("submit", function(){
+      let btn = document.getElementById("signupBtn");
+      btn.classList.add("btn-loading");
+      btn.disabled = true;
+    });
+
+    // Toggle password visibility for both fields
+    document.getElementById("togglePassword1").addEventListener("click", function(){
+      let passwordField = document.getElementById("passwordField1");
+      let type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+      passwordField.setAttribute("type", type);
+      this.classList.toggle("bi-eye");
+      this.classList.toggle("bi-eye-slash");
+    });
+
+    document.getElementById("togglePassword2").addEventListener("click", function(){
+      let passwordField = document.getElementById("passwordField2");
+      let type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+      passwordField.setAttribute("type", type);
+      this.classList.toggle("bi-eye");
+      this.classList.toggle("bi-eye-slash");
+    });
+  </script>
+</body>
+</html>
+
+{% endblock %}

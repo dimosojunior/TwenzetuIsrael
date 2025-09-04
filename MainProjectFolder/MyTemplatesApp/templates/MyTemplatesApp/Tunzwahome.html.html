@@ -1,0 +1,729 @@
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="{% static 'MyTemplatesApp/assets/img/logo.webp' %}" alt=""> -->
+        <h1 class="sitename">Twende Israel</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="destinations.html">Trips</a></li>
+          <li><a href="tours.html">Experiences</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="destination-details.html">Destination Details</a></li>
+              <li><a href="tour-details.html">Tour Details</a></li>
+              <li><a href="booking.html">Booking</a></li>
+              <li><a href="testimonials">Testimonials</a></li>
+              <li><a href="faq.html">Frequently Asked Questions</a></li>
+              <li><a href="blog-details.html">Blog Details</a></li>
+              <li><a href="terms.html">Terms</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="404.html">404</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#"><span>Resources</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">Jerusalem Holy Gift</a></li>
+              <li class="dropdown"><a href="#"><span>Study & Devotion</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">Reflections</a></li>
+                  <li><a href="#">Devotionals</a></li>
+                  <li><a href="#">Study Materials</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Travel Tips</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="destiantios.html">Inquire</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Travel Hero Section -->
+    <section id="travel-hero" class="travel-hero section dark-background">
+
+      <div class="hero-background">
+        <video autoplay="" muted="" loop="">
+          <source src="{% static 'MyTemplatesApp/assets/img/travel/video-2.mp4' %}" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container position-relative">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <div class="hero-text" data-aos="fade-up" data-aos-delay="100">
+              <h1 class="hero-title">Walk the Land. Live the Scriptures.</h1>
+              <p class="hero-subtitle">
+                Twende Israel connects East Africans with the Holy Land through spiritual journeys, study trips and authentic gifts from Israel.
+                We organize pilgrimages for individuals, churches and groups — shaping encounters that inspire faith, deepen understanding and transform lives.
+              </p>
+              <div class="hero-buttons">
+                <a href="#" class="btn btn-primary me-3">Inquire About a Trip</a>
+                <a href="#" class="btn btn-outline">Learn About Jerusalem Holy Gift</a>
+              </div>
+            </div>
+          </div>
+
+         
+        </div>
+      </div>
+
+    </section><!-- /Travel Hero Section -->
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- About Us Content -->
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+            <div class="content">
+              <h3>Our Story & Mission</h3>
+              <p>
+                Twende Israel began as a single journey and has grown into a platform dedicated to helping East Africans experience the Holy Land.
+                We arrange spiritual trips for churches, groups and individuals, while serving as a bridge between East Africa and Israel through resources, updates and authentic gifts.
+              </p>
+              <p>
+                Our mission is to inspire, connect and transform lives through authentic encounters with sacred places — cultivating spiritual growth, fellowship and deeper biblical understanding.
+              </p>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span data-purecounter-start="0" data-purecounter-end="650" data-purecounter-duration="2" class="purecounter">0</span>
+                  <div class="stat-label">Pilgrims Guided</div>
+                </div>
+                <div class="stat-item">
+                  <span data-purecounter-start="0" data-purecounter-end="2" data-purecounter-duration="2" class="purecounter">0</span>
+                  <div class="stat-label">Regional Centers</div>
+                </div>
+                <div class="stat-item">
+                  <span data-purecounter-start="0" data-purecounter-end="6" data-purecounter-duration="2" class="purecounter">0</span>
+                  <div class="stat-label">Years of Service</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="about-image">
+              <img src="{% static 'MyTemplatesApp/assets/img/travel/showcase-8.webp' %}" alt="Pilgrimage Experience" class="img-fluid rounded-4">
+              <div class="experience-badge">
+                <div class="experience-number">Faith</div>
+                <div class="experience-text">Guided Encounters</div>
+              </div>
+            </div>
+          </div>
+        </div><!-- End About Us Content -->
+
+        <!-- Why Choose Us -->
+        <div class="why-choose-section">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 text-center mb-5" data-aos="fade-up" data-aos-delay="100">
+              <h3>Why Choose Twende Israel</h3>
+              <p>We specialise in faith-based journeys with local expertise, authentic connections to Israel, and personalized care for pilgrims from East Africa.</p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <h4>Local & Israel Experts</h4>
+                <p>Experienced guides and local partners in Israel who lead spiritually-focused visits to biblical sites and sacred places.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <h4>Trusted & Secure</h4>
+                <p>We arrange safe logistics, vetted accommodations and supportive group care so pilgrims can focus on prayer and reflection.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-cash"></i>
+                </div>
+                <h4>Transparent Pricing</h4>
+                <p>Clear, value-driven packages for individuals and church groups with options to fit different budgets and durations.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-headset"></i>
+                </div>
+                <h4>Pastoral Support</h4>
+                <p>Spiritual leaders and pastoral care on selected trips to nurture group worship, study and devotional life during the journey.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <h4>Authentic Connections</h4>
+                <p>Direct ties with Jerusalem Holy Gift and local ministries to bring authentic items and study materials back to East Africa.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-star-fill"></i>
+                </div>
+                <h4>Meaningful Experiences</h4>
+                <p>Itineraries designed for spiritual formation: prayer walks, scripture reflection sites and intentional community moments.</p>
+              </div>
+            </div>
+          </div><!-- End Features Grid -->
+        </div><!-- End Why Choose Us -->
+
+      </div>
+
+    </section><!-- /Why Us Section -->
+
+    <!-- Featured Destinations Section -->
+    <section id="featured-destinations" class="featured-destinations section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Trips & Experiences</h2>
+        <div><span>Walk the</span> <span class="description-title">Holy Land</span></div>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+
+          <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="featured-destination">
+              <div class="destination-overlay">
+                <img src="{% static 'MyTemplatesApp/assets/img/travel/destination-3.webp' %}" alt="Jerusalem Pilgrimage" class="img-fluid">
+                <div class="destination-info">
+                  <span class="destination-tag">Spiritual Focus</span>
+                  <h3>Jerusalem Pilgrimage</h3>
+                  <p class="location"><i class="bi bi-geo-alt-fill"></i> Israel</p>
+                  <p class="description">An immersive pilgrimage visiting Bethlehem, the Mount of Olives, Garden of Gethsemane, Western Wall and other scripture-rich sites.</p>
+                  <div class="destination-meta">
+                    <div class="tours-count">
+                      <i class="bi bi-collection"></i>
+                      <span>Multiple Departures</span>
+                    </div>
+                    <div class="rating">
+                      <i class="bi bi-star-fill"></i>
+                      <span>4.9 (250)</span>
+                    </div>
+                  </div>
+                  <div class="price-info">
+                    <span class="starting-from">Starting from</span>
+                    <span class="amount">Contact for pricing</span>
+                  </div>
+                  <a href="destination-details.html" class="explore-btn">
+                    <span>Explore Itinerary</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="row g-3">
+
+              <div class="col-12" data-aos="fade-left" data-aos-delay="300">
+                <div class="compact-destination">
+                  <div class="destination-image">
+                    <img src="{% static 'MyTemplatesApp/assets/img/travel/destination-7.webp' %}" alt="Group & Church Trips" class="img-fluid">
+                    <div class="badge-offer">Group Friendly</div>
+                  </div>
+                  <div class="destination-details">
+                    <h4>Group & Church Trips</h4>
+                    <p class="location"><i class="bi bi-geo-alt"></i> Custom</p>
+                    <p class="brief">Tailor-made journeys for churches and ministries to strengthen community faith through shared pilgrimage experiences.</p>
+                    <div class="stats-row">
+                      <span class="tour-count"><i class="bi bi-calendar-check"></i> Custom Dates</span>
+                      <span class="rating"><i class="bi bi-star-fill"></i> 4.8</span>
+                      <span class="price">Request a quote</span>
+                    </div>
+                    <a href="destination-details.html" class="quick-link">Request a Group Plan <i class="bi bi-chevron-right"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12" data-aos="fade-left" data-aos-delay="400">
+                <div class="compact-destination">
+                  <div class="destination-image">
+                    <img src="{% static 'MyTemplatesApp/assets/img/travel/destination-11.webp' %}" alt="Individual Pilgrimages" class="img-fluid">
+                  </div>
+                  <div class="destination-details">
+                    <h4>Individual Pilgrimages</h4>
+                    <p class="location"><i class="bi bi-geo-alt"></i> Israel</p>
+                    <p class="brief">Personal journeys designed for reflection, prayer and one-on-one spiritual guidance while visiting holy sites.</p>
+                    <div class="stats-row">
+                      <span class="tour-count"><i class="bi bi-calendar-check"></i> Flexible</span>
+                      <span class="rating"><i class="bi bi-star-fill"></i> 4.9</span>
+                      <span class="price">From request</span>
+                    </div>
+                    <a href="destination-details.html" class="quick-link">Plan Your Pilgrimage <i class="bi bi-chevron-right"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12" data-aos="fade-left" data-aos-delay="500">
+                <div class="compact-destination">
+                  <div class="destination-image">
+                    <img src="{% static 'MyTemplatesApp/assets/img/travel/destination-16.webp' %}" alt="Customized Experiences" class="img-fluid">
+                    <div class="badge-offer limited">Custom Programs</div>
+                  </div>
+                  <div class="destination-details">
+                    <h4>Customized Experiences</h4>
+                    <p class="location"><i class="bi bi-geo-alt"></i> Study & Retreat</p>
+                    <p class="brief">Short retreats, study-focused trips or extended spiritual tours crafted to your group's objectives and schedule.</p>
+                    <div class="stats-row">
+                      <span class="tour-count"><i class="bi bi-calendar-check"></i> Bespoke</span>
+                      <span class="rating"><i class="bi bi-star-fill"></i> 5.0</span>
+                      <span class="price">Tailored pricing</span>
+                    </div>
+                    <a href="destination-details.html" class="quick-link">Request Custom Trip <i class="bi bi-chevron-right"></i></a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Featured Destinations Section -->
+
+    <!-- Featured Tours Section -->
+    <section id="featured-tours" class="featured-tours section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Jerusalem Holy Gift</h2>
+        <div><span>A Piece</span> <span class="description-title">of Israel</span></div>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="tour-card">
+              <div class="tour-image">
+                <img src="{% static 'MyTemplatesApp/assets/img/travel/tour-1.webp' %}" alt="Authentic Gifts" class="img-fluid" loading="lazy">
+                <div class="tour-badge">Authentic</div>
+                <div class="tour-price">Shop Coming Soon</div>
+              </div>
+              <div class="tour-content">
+                <h4>Authentic Gifts from Jerusalem</h4>
+                <div class="tour-meta">
+                  <span class="duration"><i class="bi bi-clock"></i> Local Centers</span>
+                  <span class="group-size"><i class="bi bi-people"></i> Tanzania & Kenya</span>
+                </div>
+                <p>Through our partnership with Jerusalem Holy Gift we bring devotional items, religious articles and study materials to East Africa.</p>
+                <div class="tour-highlights">
+                  <span>Olive Wood</span>
+                  <span>Relics & Books</span>
+                  <span>Prayer Items</span>
+                </div>
+                <div class="tour-action">
+                  <a href="booking.html" class="btn-book">Visit Center</a>
+                  <div class="tour-rating">
+                    <i class="bi bi-star-fill"></i>
+                    <span>4.8 (120)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Tour Item -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="tour-card">
+              <div class="tour-image">
+                <img src="{% static 'MyTemplatesApp/assets/img/travel/tour-2.webp' %}" alt="Study Resources" class="img-fluid" loading="lazy">
+                <div class="tour-badge limited">Study</div>
+                <div class="tour-price">Materials</div>
+              </div>
+              <div class="tour-content">
+                <h4>Spiritual Resources & Devotionals</h4>
+                <div class="tour-meta">
+                  <span class="duration"><i class="bi bi-clock"></i> Ongoing</span>
+                  <span class="group-size"><i class="bi bi-people"></i> Pastors & Pilgrims</span>
+                </div>
+                <p>Devotionals, reflection guides and curated study packs to help groups and individuals continue their formation after the trip.</p>
+                <div class="tour-action">
+                  <a href="booking.html" class="btn-book">Request Resources</a>
+                  <div class="tour-rating">
+                    <i class="bi bi-star-fill"></i>
+                    <span>4.7 (60)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Tour Item -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="tour-card">
+              <div class="tour-image">
+                <img src="{% static 'MyTemplatesApp/assets/img/travel/tour-4.webp' %}" alt="Online Shop" class="img-fluid" loading="lazy">
+                <div class="tour-badge new">Coming Soon</div>
+                <div class="tour-price">Online Shop</div>
+              </div>
+              <div class="tour-content">
+                <h4>Online Shop (Coming Soon)</h4>
+                <div class="tour-meta">
+                  <span class="duration"><i class="bi bi-clock"></i> Launch Soon</span>
+                  <span class="group-size"><i class="bi bi-people"></i> Regional Delivery</span>
+                </div>
+                <p>We are preparing an online shop to make authentic items from Israel available to East Africa with secure ordering and delivery options.</p>
+                <div class="tour-action">
+                  <a href="booking.html" class="btn-book">Stay Updated</a>
+                  <div class="tour-rating">
+                    <i class="bi bi-star-fill"></i>
+                    <span>—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Tour Item -->
+
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
+          <a href="tours.html" class="btn-view-all">Learn More</a>
+        </div>
+
+      </div>
+
+    </section><!-- /Featured Tours Section -->
+
+    <!-- Testimonials Home Section -->
+    <section id="testimonials-home" class="testimonials-home section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Testimonials</h2>
+        <div><span>What Our Pilgrims</span> <span class="description-title">Are Saying</span></div>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 1,
+                  "spaceBetween": 40
+                },
+                "1200": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 1
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"Walking where Jesus walked renewed my faith. The guides were thoughtful and the itinerary balanced prayer, study and visiting scripture sites."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'MyTemplatesApp/assets/img/person/person-m-9.webp' %}" class="testimonial-img" alt="">
+                <h3>Mary A.</h3>
+                <h4>Church Leader — Dar es Salaam</h4>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"A life-changing pilgrimage. The Jerusalem Holy Gift items we received are treasured by our church community."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'MyTemplatesApp/assets/img/person/person-f-5.webp' %}" class="testimonial-img" alt="">
+                <h3>Pastor John</h3>
+                <h4>Nairobi</h4>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"Thoughtfully organized, spiritually rich and safe. I recommend Twende Israel for anyone seeking a meaningful pilgrimage."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'MyTemplatesApp/assets/img/person/person-f-12.webp' %}" class="testimonial-img" alt="">
+                <h3>Esther K.</h3>
+                <h4>Teacher</h4>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Home Section -->
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section light-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="hero-content" data-aos="zoom-in" data-aos-delay="200">
+          <div class="content-wrapper">
+            <div class="badge-wrapper">
+              <span class="promo-badge">Join a Pilgrimage</span>
+            </div>
+            <h2>Begin Your Journey to the Holy Land</h2>
+            <p>Whether you are an individual seeking personal renewal or a church planning a group pilgrimage, Twende Israel will design a journey that honors scripture, fosters spiritual growth, and creates lasting community.</p>
+
+            <div class="action-section">
+              <div class="main-actions">
+                <a href="destinations.html" class="btn btn-explore">
+                  <i class="bi bi-compass"></i>
+                  Explore Trips
+                </a>
+                <a href="deals.html" class="btn btn-deals">
+                  <i class="bi bi-percent"></i>
+                  Contact Us
+                </a>
+              </div>
+
+              <div class="quick-contact">
+                <span class="contact-label">Need help choosing?</span>
+                <a href="tel:+255" class="contact-link">
+                  <i class="bi bi-telephone"></i>
+                  WhatsApp: +[insert number]
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-element">
+            <img src="{% static 'MyTemplatesApp/assets/img/travel/showcase-3.webp' %}" alt="Pilgrimage Visual" class="hero-image" loading="lazy">
+            <div class="image-overlay">
+              <div class="stat-item">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Regional Centers</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">650+</span>
+                <span class="stat-label">Pilgrims Guided</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="newsletter-section" data-aos="fade-up" data-aos-delay="300">
+          <div class="newsletter-card">
+            <div class="newsletter-content">
+              <div class="newsletter-icon">
+                <i class="bi bi-envelope-heart"></i>
+              </div>
+              <div class="newsletter-text">
+                <h3>Stay Connected to the Land</h3>
+                <p>Subscribe for reflections, trip updates and availability for upcoming pilgrimages.</p>
+              </div>
+            </div>
+
+            <form class="php-email-form newsletter-form" action="forms/newsletter.php" method="post">
+              <div class="form-wrapper">
+                <input type="email" name="email" class="email-input" placeholder="Your email address" required="">
+                <button type="submit" class="subscribe-btn">
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Welcome aboard! Check your email for trip updates and devotionals.</div>
+
+              <div class="trust-indicators">
+                <i class="bi bi-lock"></i>
+                <span>We protect your privacy. Unsubscribe anytime.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="benefits-showcase" data-aos="fade-up" data-aos-delay="400">
+          <div class="benefits-header">
+            <h3>What We Offer</h3>
+            <p>Spiritual trips, authentic gifts, study resources and trusted guidance for East African pilgrims.</p>
+          </div>
+
+          <div class="benefits-grid">
+            <div class="benefit-card" data-aos="flip-left" data-aos-delay="450">
+              <div class="benefit-visual">
+                <div class="benefit-icon-wrap">
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="benefit-pattern"></div>
+              </div>
+              <div class="benefit-content">
+                <h4>Site-based Devotion</h4>
+                <p>Scripture-driven visits to meaningful biblical locations with structured reflection times.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card" data-aos="flip-left" data-aos-delay="500">
+              <div class="benefit-visual">
+                <div class="benefit-icon-wrap">
+                  <i class="bi bi-award"></i>
+                </div>
+                <div class="benefit-pattern"></div>
+              </div>
+              <div class="benefit-content">
+                <h4>Trusted Partnerships</h4>
+                <p>We work with Jerusalem Holy Gift and reliable local partners to ensure authenticity and quality.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card" data-aos="flip-left" data-aos-delay="550">
+              <div class="benefit-visual">
+                <div class="benefit-icon-wrap">
+                  <i class="bi bi-heart"></i>
+                </div>
+                <div class="benefit-pattern"></div>
+              </div>
+              <div class="benefit-content">
+                <h4>Aftercare & Resources</h4>
+                <p>Devotionals, study packs and community follow-up to help pilgrims integrate what they experienced.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative dark-background">
+
+    <div class="footer-newsletter">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-6">
+            <h4>Join Our Newsletter</h4>
+            <p>Get devotionals, trip announcements and updates from Twende Israel.</p>
+            <form action="forms/newsletter.php" method="post" class="php-email-form">
+              <div class="newsletter-form"><input type="email" name="email" placeholder="Your email"><input type="submit" value="Subscribe"></div>
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">Twende Israel</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>📍 Tanzania Center – Dar es Salaam</p>
+            <p>📍 Kenya Center – Nairobi</p>
+            <p class="mt-3"><strong>Phone / WhatsApp:</strong> <span>+[insert number]</span></p>
+            <p><strong>Email:</strong> <span>info@twendeisrael.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trips</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Jerusalem Holy Gift</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Group Pilgrimages</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Individual Pilgrimages</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Custom Retreats</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Resources & Gifts</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Follow Us</h4>
+          <p>Follow our trips, devotionals and updates from the Holy Land on social media.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Twende Israel</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- Keep credits if required by theme -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+
+  </footer>
+
+
+</body>

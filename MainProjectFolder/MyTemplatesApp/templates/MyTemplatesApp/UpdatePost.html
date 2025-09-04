@@ -1,0 +1,275 @@
+{% extends 'MyTemplatesApp/base.html' %}
+
+{% load static %}
+
+<!-- Plan Your Adventure -->
+<!-- Why Choose Twende Israel -->
+<!-- What Our Pilgrims Are Saying -->
+<!-- Testimonials -->
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Post - Twenzetu Israel</title>
+
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+body, html {
+  height: 100%;
+  /*margin: 0;
+  font-family: 'Segoe UI', sans-serif;*/
+  background: linear-gradient(135deg, #015d68, #02828f);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Split Layout */
+.split-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.split-left, .split-right {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.split-left {
+  background: url('{% static "MyTemplatesApp/assets/img/686.jpg" %}') no-repeat center center;
+  background-size: cover;
+  position: relative;
+}
+.split-left-overlay {
+  background: rgba(0,0,0,0.5);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+}
+.split-left-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.split-left-overlay p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* Right Side Content */
+.split-right-content {
+  width: 100%;
+  max-height: 90vh;   /* Ensures scroll if content too big */
+  overflow-y: auto;   /* Enable vertical scroll */
+  padding-right: 10px; 
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  padding-bottom: 1rem;
+}
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+}
+.page-header p {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Form Card */
+.summary-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: fadeInUp 1s ease;
+}
+.summary-card h3 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* Form Fields */
+.summary-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.summary-card form label {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+.summary-card form input,
+.summary-card form select,
+.summary-card form textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+.summary-card form input::placeholder,
+.summary-card form textarea::placeholder {
+  color: #ddd;
+}
+.summary-card form textarea { resize: vertical; min-height: 100px; }
+
+/* Submit Button */
+.summary-card .btn-custom {
+  background: #03b8c8;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  width: 100%;
+  transition: 0.3s;
+  margin-top: 10px;
+  padding: 0.75rem;
+}
+
+.summary-card form select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  background: 'rgba(255,255,255,0.2)';
+  color: black;
+}
+
+
+
+.summary-card .btn-custom:hover { background: #0294a0; }
+
+@keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+
+/* Responsive */
+@media (max-width:992px){
+  .split-container { flex-direction: column; }
+  .split-left, .split-right { padding: 20px; flex: 1 1 auto; }
+  .split-right-content { max-height: none; }
+  .split-left-overlay h1 { font-size: 2rem; }
+  .split-left-overlay p { font-size: 1rem; }
+}
+@media (max-width:768px){
+  .summary-card { padding: 1.5rem; }
+  .page-header h1 { font-size: 1.5rem; }
+  .page-header p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body class="body-background_all">
+
+<div class="split-container">
+  <!-- Left Side -->
+  <div class="split-left">
+    <div class="split-left-overlay">
+      <h1>Welcome to Twenzetu Israel</h1>
+      <p>Discover the history, culture, and breathtaking landscapes of Israel. Post your content today and share with the community!</p>
+    </div>
+  </div>
+
+  <!-- Right Side (AllPosts Form) -->
+  <div class="split-right">
+    <div class="split-right-content">
+      
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1><i class="bi bi-plus-circle"></i> Update Post</h1>
+        <p>Fill in the details below to share your post.</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="summary-card">
+        <h3>Post Details</h3>
+
+        {% if messages %}
+          {% for message in messages %}
+            <script>
+              document.addEventListener("DOMContentLoaded", function() {
+                Swal.fire({
+                  title: "{{ message }}",
+                  icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% else %}info{% endif %}",
+                  confirmButtonText: 'OK',
+                  showCancelButton: true,
+                  cancelButtonText: 'Close',
+                  customClass: {
+                    popup: 'rounded-4 shadow-lg'
+                  }
+                });
+              });
+            </script>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          
+          <label for="id_PostTitle">Post Title</label>
+          <!-- <input type="text" name="PostTitle" id="id_PostTitle" placeholder="Enter post title" required> -->
+          {{form.PostTitle}}
+
+          <label for="id_PostDescription">Post Description</label>
+          <!-- <textarea name="PostDescription" id="id_PostDescription" placeholder="Enter post description" required></textarea> -->
+          {{form.PostDescription}}
+
+          <label for="id_YouTubeLink">YouTube Video Link</label>
+          {{form.YouTubeLink}}
+
+          <label for="id_PostImage">Post Image</label>
+          <!-- <input type="file" name="PostImage" id="id_PostImage" accept="image/*"> -->
+          {{form.PostImage}}
+
+
+
+          <label for="id_Category">Post Category</label>
+          <!-- <select name="Category" id="id_Category">
+            <option value="">Select category</option>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}">{{ cat.Category }}</option>
+            {% endfor %}
+          </select> -->
+          {{form.Category}}
+
+          <label for="id_PostLocation">Post Location</label>
+          <!-- <input type="text" name="PostLocation" id="id_PostLocation" placeholder="Enter post location"> -->
+          {{form.PostLocation}}
+
+          
+
+          <button type="submit" class="btn btn-custom"><i class="bi bi-check-circle"></i> Update Post</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'MyTemplatesApp/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
+
+{% endblock %}

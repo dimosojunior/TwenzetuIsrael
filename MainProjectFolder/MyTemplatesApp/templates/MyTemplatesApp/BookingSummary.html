@@ -1,0 +1,237 @@
+{% extends 'MyTemplatesApp/base.html' %}
+
+{% load static %}
+
+<!-- Plan Your Adventure -->
+<!-- Why Choose Twende Israel -->
+<!-- What Our Pilgrims Are Saying -->
+<!-- Testimonials -->
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Summary - Twenzetu Israel</title>
+
+
+
+<style>
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #015d68, #02828f);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Split Layout */
+.split-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.split-left, .split-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.split-left {
+  background: url('{% static "MyTemplatesApp/assets/img/686.jpg" %}') no-repeat center center;
+  background-size: cover;
+  position: relative;
+}
+.split-left-overlay {
+  background: rgba(0,0,0,0.5);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+}
+.split-left-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.split-left-overlay p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* Right Side Content */
+.split-right-content {
+  width: 100%;
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  padding-bottom: 1rem;
+}
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+}
+.page-header p {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Booking Summary Card */
+.summary-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: fadeInUp 1s ease;
+}
+.summary-card h3 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* Booking Detail Grid */
+.summary-card .booking-detail {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  justify-content: space-around;
+  column-gap: 25px;
+  row-gap: 12px;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+.summary-card .booking-detail label {
+  font-weight: bold;
+  font-size: 1rem;
+  min-width: 120px;
+  white-space: nowrap;
+}
+.summary-card .booking-detail span {
+  font-size: 1rem;
+  opacity: 0.9;
+  word-break: break-word;
+}
+
+/* Status Badge */
+.booking-status {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.booking-status span {
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.status-confirmed { background: #03b8c8; color: #fff; }
+.status-pending { background: #ffc107; color: #000; }
+.status-cancelled { background: #dc3545; color: #fff; }
+
+/* Buttons */
+.summary-card .btn-custom {
+  background: #03b8c8;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  width: 100%;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+.summary-card .btn-custom:hover { background: #0294a0; }
+
+@keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+
+/* Responsive */
+@media (max-width:992px){
+  .split-container { flex-direction: column; }
+  .split-left, .split-right { padding: 20px; }
+  .split-left-overlay h1 { font-size: 2rem; }
+  .split-left-overlay p { font-size: 1rem; }
+}
+@media (max-width:768px){
+  .summary-card { padding: 1.5rem; }
+  .summary-card .booking-detail {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 15px;
+    row-gap: 8px;
+  }
+  .summary-card .booking-detail label {
+    min-width: unset;
+    font-size: 0.95rem;
+  }
+  .summary-card .booking-detail span {
+    font-size: 0.95rem;
+  }
+  .page-header h1 { font-size: 1.5rem; }
+  .page-header p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="split-container">
+  <!-- Left Side -->
+  <div class="split-left">
+    <div class="split-left-overlay">
+      <h1>Welcome to Twenzetu Israel</h1>
+      <p>Discover the history, culture, and breathtaking landscapes of Israel. Book your journey today and start an unforgettable adventure!</p>
+    </div>
+  </div>
+
+  <!-- Right Side (Booking Summary) -->
+  <div class="split-right">
+    <div class="split-right-content">
+      
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1><i class="bi bi-check-circle"></i> Booking Summary</h1>
+        <p>Thank you for booking your safari! Review your details below.</p>
+      </div>
+
+      <!-- Booking Card -->
+      <div class="summary-card">
+        <h3>Booking Details</h3>
+
+        <div class="booking-detail"><label>First Name:</label><span>first_name</span></div>
+        <div class="booking-detail"><label>Last Name:</label><span>last_name</span></div>
+        <div class="booking-detail"><label>Email:</label><span>email</span></div>
+        <div class="booking-detail"><label>Phone:</label><span>phone</span></div>
+        <div class="booking-detail"><label>Travelers:</label><span>travelers</span></div>
+        <div class="booking-detail"><label>Start Date:</label><span>start_date</span></div>
+        <div class="booking-detail"><label>End Date:</label><span>end_date</span></div>
+        <div class="booking-detail"><label>Destination:</label><span>destination</span></div>
+        <div class="booking-detail"><label>Special Requests:</label><span>requests|default:"None"</span></div>
+
+        <div class="booking-status">
+          {% if booking.status == 'confirmed' %}
+            <span class="status-confirmed">Confirmed</span>
+          {% elif booking.status == 'pending' %}
+            <span class="status-pending">Pending</span>
+          {% else %}
+            <span class="status-cancelled">Cancelled</span>
+          {% endif %}
+        </div>
+
+        <a href="{% url 'home' %}" class="btn btn-custom"><i class="bi bi-arrow-left-circle"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'MyTemplatesApp/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
+
+{% endblock %}
